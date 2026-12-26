@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@chatwoot-mail-sync/core": "*",
-    "@googleapis/gmail": "^13.0.0",
-    "google-auth-library": "10.5.0"
+    "@googleapis/gmail": "^22.2.0",
+    "google-auth-library": "^11.4.1"
   }
 }
