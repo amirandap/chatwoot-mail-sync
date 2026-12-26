@@ -1,0 +1,22 @@
+{
+  "name": "@chatwoot-mail-sync/api",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "node --experimental-strip-types --watch src/server.ts",
+    "dev:worker": "node --experimental-strip-types --watch src/worker.ts",
+    "start": "node dist/server.js",
+    "start:worker": "node dist/worker.js"
+  },
+  "dependencies": {
+    "@chatwoot-mail-sync/chatwoot": "*",
+    "@chatwoot-mail-sync/core": "*",
+    "@chatwoot-mail-sync/database": "*",
+    "@chatwoot-mail-sync/gmail": "*",
+    "bullmq": "^5.34.4",
+    "fastify": "^5.2.0",
+    "ioredis": "^5.4.2"
+  }
+}

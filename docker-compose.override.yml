@@ -1,0 +1,14 @@
+services:
+  api:
+    networks:
+      - default
+      - chatwoot_default
+  worker:
+    networks:
+      - default
+      - chatwoot_default
+
+networks:
+  chatwoot_default:
+    name: ${CHATWOOT_NETWORK:-chatwoot_default}
+    external: true

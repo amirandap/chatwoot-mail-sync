@@ -1,0 +1,30 @@
+# Deploys alongside an EXISTING Chatwoot install — reuses its Redis and a
+# separate Postgres database on the same server (see README "Corriendo
+# junto a Chatwoot"). DATABASE_URL/REDIS_URL in .env.local must point at
+# that infra; nothing here provisions its own Postgres/Redis.
+#
+# For local development without a real Chatwoot instance, layer
+# docker-compose.dev.yml on top (see its header comment).
+services:
+  api:
+    mem_limit: ${MEM_LIMIT:-256m}
+    memswap_limit: ${MEMSWAP_LIMIT:-512m}
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    env_file: .env.local
+    ports:
+      - "${API_HOST_BIND:-127.0.0.1}:${API_HOST_PORT:-8080}:${CONTAINER_PORT:-8080}"
+    environment:
+      PORT: ${CONTAINER_PORT:-8080}
+
+  worker:
+    mem_limit: ${MEM_LIMIT:-256m}
+    memswap_limit: ${MEMSWAP_LIMIT:-512m}
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: ["node", "apps/api/dist/worker.js"]
+    env_file: .env.local

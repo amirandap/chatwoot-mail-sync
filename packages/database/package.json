@@ -1,0 +1,19 @@
+{
+  "name": "@chatwoot-mail-sync/database",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "migrate": "tsc -p tsconfig.json && node dist/migrate.js"
+  },
+  "dependencies": {
+    "@chatwoot-mail-sync/core": "*",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.10"
+  }
+}
