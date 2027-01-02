@@ -18,7 +18,7 @@ export const config = {
   // revised: deploys alongside an existing Chatwoot instance, not its own
   // infra). BullMQ namespaces every key under this prefix so `bull:*`-style
   // keys never collide with Sidekiq's `queue:*`/`cron_jobs`/etc — see
-  // README "Corriendo junto a Chatwoot".
+  // docs/development.md "Corriendo junto a Chatwoot".
   redisPrefix: () => process.env.REDIS_PREFIX ?? "chatwoot_mail_sync",
   redisCommandTimeoutMs: intEnv("REDIS_COMMAND_TIMEOUT_MS", 5000),
 

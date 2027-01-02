@@ -1,5 +1,5 @@
 # Deploys alongside an EXISTING Chatwoot install — reuses its Redis and a
-# separate Postgres database on the same server (see README "Corriendo
+# separate Postgres database on the same server (see docs/development.md "Corriendo
 # junto a Chatwoot"). DATABASE_URL/REDIS_URL in .env.local must point at
 # that infra; nothing here provisions its own Postgres/Redis.
 #
