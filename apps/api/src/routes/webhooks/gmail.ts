@@ -23,7 +23,7 @@ type GmailNotification = {
  * itself should be configured with an OIDC token requirement, which is what
  * actually authenticates the caller — Cloud Run/the reverse proxy in front
  * of this app is expected to verify that token before the request reaches
- * here (see README "Securing the Pub/Sub push endpoint"). This handler only
+ * here (see docs/security.md "Securing the Pub/Sub push endpoint"). This handler only
  * parses the envelope and enqueues work; the real notification carries no
  * message body to process — it's just "something changed, go look".
  */

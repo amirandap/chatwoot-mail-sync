@@ -12,7 +12,7 @@ import { registerChatwootWebhookRoutes } from "./routes/webhooks/chatwoot.js";
  * HTTP-only entrypoint — webhooks in, jobs enqueued out. Job processing
  * lives in `worker.ts` as a separate process, matching how the Chatwoot
  * install this deploys alongside already separates its web dyno from
- * Sidekiq (see README "Corriendo junto a Chatwoot"). Do NOT call
+ * Sidekiq (see docs/development.md "Corriendo junto a Chatwoot"). Do NOT call
  * startWorkers here — running both in one process defeats that separation
  * and doubles up if the operator also runs a dedicated worker process.
  */
